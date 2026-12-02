@@ -1,42 +1,36 @@
 /* ============================================================================
-   HALLMARK REDESIGN — Aves BSU (microcosmos-bio.me + Telegram Mini App)
-   Theme Direction: Editorial Field-Guide / University Gazette (paper & ink)
-   Decisions:
-   - Replaced AI-slop aurora gradients, twinkling stars, frosted glassmorphism,
-     and neon glow shadows with uncoated warm archival paper (#f6f4ee) in day
-     mode and matte obsidian slate (#111314) in night mode.
-   - Pairing: Cormorant (editorial display serif, tight tracking) + Onest
-     (clean Cyrillic sans-serif with strict tabular-nums on all times/rooms).
-   - Restrained ink-stamp faculty accents (Pine #1b5e43, Teal #0f5c6e,
-     Cobalt #1e3f7a, Ochre #9a5b13) with >= 4.5:1 contrast floor.
-   - Crisp 1px hairlines, honest 6–12px radii, visible keyboard focus rings,
-     and full prefers-reduced-motion compliance.
+   HALLMARK × AVES HYBRID — Editorial Typography + Signature Faculty Atmosphere
+   - Keeps Hallmark's crisp typography (Cormorant + Onest, tabular-nums),
+     honest 6–12px radii, 1px hairline structure, >= 4.5:1 contrast,
+     :focus-visible outlines, and prefers-reduced-motion compliance.
+   - Restores Aves' signature per-faculty tinted palettes, soft radial
+     backgrounds, and dark-mode starry aurora (.night-sky) for unique Mini App
+     character across Bio, FSK, and FMO.
    ============================================================================ */
 
 :root {
-  --paper: #f6f4ee;
-  --paper-2: #ece8de;
-  --surface: #fbfaf6;
-  --surface-hover: #f2efe6;
-  --glass: #f6f4ee;
-  --glass-strong: #fbfaf6;
-  --ink: #161816;
-  --text: #2e332f;
-  --muted: #5d635d;
-  --rule: rgba(22, 24, 22, 0.12);
-  --rule-strong: rgba(22, 24, 22, 0.24);
+  --paper: #f6f8fc;
+  --paper-2: #eef2f9;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-hover: #f8faff;
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --ink: #0f172a;
+  --text: #273244;
+  --muted: #58677d;
+  --rule: rgba(15, 23, 42, 0.11);
+  --rule-strong: rgba(15, 23, 42, 0.22);
 
-  /* Сдержанные академические акценты факультетов (без неона) */
-  --bio: #1b5e43;
-  --flow: #0f5c6e;
-  --globe: #1e3f7a;
-  --study: #9a5b13;
+  --bio: #0d9468;
+  --flow: #0891b2;
+  --globe: #2563eb;
+  --study: #c4760e;
 
   --fac-1: var(--bio);
   --fac-2: var(--globe);
   --fac-3: var(--flow);
-  --focus: #1b5e43;
-  --live: #1b5e43;
+  --focus: #2563eb;
+  --live: #10b981;
 
   --ff-display: "Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --ff-body: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -55,11 +49,10 @@
   --radius-xl: 14px;
   --radius-pill: 999px;
 
-  /* Честные бумажные тени без размытого неона */
-  --shadow-xs: 0 1px 0 rgba(22, 24, 22, 0.05);
-  --shadow-sm: 0 2px 6px rgba(22, 24, 22, 0.05);
-  --shadow-md: 0 6px 18px rgba(22, 24, 22, 0.07);
-  --shadow-lg: 0 14px 34px rgba(22, 24, 22, 0.11);
+  --shadow-xs: 0 1px 0 rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.12);
   --shadow-glow: none;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -72,53 +65,106 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #111314;
-  --paper-2: #181b1d;
-  --surface: #1b1f22;
-  --surface-hover: #22272b;
-  --glass: #111314;
-  --glass-strong: #1b1f22;
-  --ink: #f1efe9;
-  --text: #c9c6be;
-  --muted: #8f8d85;
-  --rule: rgba(241, 239, 233, 0.11);
-  --rule-strong: rgba(241, 239, 233, 0.24);
+  --paper: #070b16;
+  --paper-2: #0f1629;
+  --surface: rgba(17, 25, 46, 0.86);
+  --surface-hover: rgba(24, 35, 64, 0.94);
+  --glass: rgba(13, 20, 38, 0.84);
+  --glass-strong: rgba(15, 23, 42, 0.94);
+  --ink: #f8fafc;
+  --text: #d1dae8;
+  --muted: #8f9fb8;
+  --rule: rgba(148, 163, 184, 0.14);
+  --rule-strong: rgba(148, 163, 184, 0.26);
 
-  --bio: #52b788;
-  --flow: #4ea8ba;
-  --globe: #6b9be8;
-  --study: #e09f3e;
+  --bio: #34d399;
+  --flow: #22d3ee;
+  --globe: #60a5fa;
+  --study: #fbbf24;
 
   --fac-1: var(--bio);
   --fac-2: var(--globe);
   --fac-3: var(--flow);
-  --focus: #52b788;
-  --live: #52b788;
+  --focus: #60a5fa;
+  --live: #34d399;
 
   --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
   --shadow-glow: none;
 
   color-scheme: dark;
 }
 
-/* Факультетские акценты: меняется только чернильный акцент, бумага остаётся спокойной и читаемой */
+/* ───────────── Персональные цветовые гаммы факультетов ───────────── */
+/* 1. Биофак (AvesBio): изумрудно-лесная палитра */
 :root[data-faculty="bio"] {
+  --paper: #f4faf7;
+  --paper-2: #e8f5ee;
   --fac-1: var(--bio);
-  --focus: var(--bio);
-  --live: var(--bio);
+  --fac-2: #059669;
+  --fac-3: #34d399;
+  --focus: #059669;
+  --live: #10b981;
 }
+:root[data-theme="dark"][data-faculty="bio"] {
+  --paper: #05110d;
+  --paper-2: #0b1f18;
+  --surface: rgba(12, 31, 24, 0.78);
+  --glass: rgba(9, 24, 19, 0.8);
+  --glass-strong: rgba(11, 28, 22, 0.92);
+  --fac-1: #34d399;
+  --fac-2: #10b981;
+  --fac-3: #2dd4bf;
+  --focus: #34d399;
+  --live: #34d399;
+}
+
+/* 2. ФСК (AvesFlow): бирюзово-океаническая палитра */
 :root[data-faculty="fsk"] {
+  --paper: #f3fafc;
+  --paper-2: #e6f4f8;
   --fac-1: var(--flow);
-  --focus: var(--flow);
-  --live: var(--flow);
+  --fac-2: #0284c7;
+  --fac-3: #14b8a6;
+  --focus: #0891b2;
+  --live: #06b6d4;
 }
+:root[data-theme="dark"][data-faculty="fsk"] {
+  --paper: #051017;
+  --paper-2: #0a1d29;
+  --surface: rgba(12, 30, 44, 0.78);
+  --glass: rgba(9, 23, 34, 0.8);
+  --glass-strong: rgba(11, 27, 40, 0.92);
+  --fac-1: #22d3ee;
+  --fac-2: #38bdf8;
+  --fac-3: #2dd4bf;
+  --focus: #22d3ee;
+  --live: #22d3ee;
+}
+
+/* 3. ФМО (AvesGlobe): сапфирово-индиговая дипломатическая палитра */
 :root[data-faculty="fmo"] {
+  --paper: #f5f7fd;
+  --paper-2: #eaeff9;
   --fac-1: var(--globe);
-  --focus: var(--globe);
-  --live: var(--globe);
+  --fac-2: #4f46e5;
+  --fac-3: #0ea5e9;
+  --focus: #2563eb;
+  --live: #3b82f6;
+}
+:root[data-theme="dark"][data-faculty="fmo"] {
+  --paper: #060a18;
+  --paper-2: #0d1530;
+  --surface: rgba(15, 24, 52, 0.78);
+  --glass: rgba(11, 18, 40, 0.8);
+  --glass-strong: rgba(13, 21, 46, 0.92);
+  --fac-1: #60a5fa;
+  --fac-2: #818cf8;
+  --fac-3: #38bdf8;
+  --focus: #60a5fa;
+  --live: #60a5fa;
 }
 
 html {
@@ -132,29 +178,25 @@ html {
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image: none !important;
+  background-image:
+    radial-gradient(circle at 12% 4%, color-mix(in srgb, var(--fac-1) 13%, transparent), transparent 45%),
+    radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--fac-2) 11%, transparent), transparent 48%),
+    radial-gradient(circle at 50% 92%, color-mix(in srgb, var(--fac-3) 9%, transparent), transparent 52%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--ff-body);
   font-size: var(--step-0);
-  line-height: 1.58;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.45s var(--ease-out), background-image 0.45s var(--ease-out), color 0.45s var(--ease-out);
 }
 
-/* Убираем декоративные «космические звёзды и сияние» (Hallmark anti-slop) */
-.night-sky, .night-sky::before, .night-sky::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* Floor: чёткий фокус с клавиатуры */
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* Tabular numerals для всех часов, звонков и аудиторий */
 time, .bsu-bells, .lesson__time, .cgrid__slot, #minsk-clock {
   font-variant-numeric: tabular-nums;
 }
@@ -289,6 +331,37 @@ time, .bsu-bells, .lesson__time, .cgrid__slot, #minsk-clock {
   transform: translate(2px, -1px) rotate(-6deg);
 }
 
+/* Ночное небо: звёзды + северное сияние в оттенках выбранного факультета */
+.night-sky {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: 0; transition: opacity 0.8s var(--ease-out);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 9%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 64% 32%, #bae6fd 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 41%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 89% 54%, #a7f3d0 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 7% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 83%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 23% 93%, #ddd6fe 50%, transparent 51%),
+    radial-gradient(1px 1px at 95% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 6%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 19% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 73% 71%, #bae6fd 50%, transparent 51%),
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--fac-1) 16%, transparent), transparent 48%),
+    radial-gradient(circle at 82% 22%, color-mix(in srgb, var(--fac-2) 15%, transparent), transparent 52%),
+    radial-gradient(circle at 50% 82%, color-mix(in srgb, var(--fac-3) 12%, transparent), transparent 52%);
+}
+:root[data-theme="dark"] .night-sky {
+  opacity: 0.9;
+  animation: sky-breathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes sky-breathe {
+  0% { opacity: 0.72; transform: scale(1); }
+  100% { opacity: 0.98; transform: scale(1.015); }
+}
+
 /* Плавная смена темы кругом от птицы (View Transitions) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: night-reveal 0.75s cubic-bezier(0.6, 0, 0.3, 1); }
@@ -316,7 +389,7 @@ time, .bsu-bells, .lesson__time, .cgrid__slot, #minsk-clock {
 }
 
 
-/* ───────────── Hallmark: честные кнопки и типографика ───────────── */
+/* ───────────── Hallmark: честные кнопки, доступность и контраст ───────────── */
 .btn {
   border-radius: var(--radius-s) !important;
   font-weight: 500;
