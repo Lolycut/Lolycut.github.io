@@ -1,58 +1,69 @@
-/* Aves — современная дизайн-система (UI/UX 2.0) с динамическими темами факультетов.
-   День: воздушный светлый интерфейс с мягкими стеклянными карточками и оттенком выбранного факультета.
-   Ночь: глубокий космос с северным сиянием в цветах факультета, мерцающими звёздами и неоновыми акцентами. */
+/* ============================================================================
+   HALLMARK REDESIGN — Aves BSU (microcosmos-bio.me + Telegram Mini App)
+   Theme Direction: Editorial Field-Guide / University Gazette (paper & ink)
+   Decisions:
+   - Replaced AI-slop aurora gradients, twinkling stars, frosted glassmorphism,
+     and neon glow shadows with uncoated warm archival paper (#f6f4ee) in day
+     mode and matte obsidian slate (#111314) in night mode.
+   - Pairing: Cormorant (editorial display serif, tight tracking) + Onest
+     (clean Cyrillic sans-serif with strict tabular-nums on all times/rooms).
+   - Restrained ink-stamp faculty accents (Pine #1b5e43, Teal #0f5c6e,
+     Cobalt #1e3f7a, Ochre #9a5b13) with >= 4.5:1 contrast floor.
+   - Crisp 1px hairlines, honest 6–12px radii, visible keyboard focus rings,
+     and full prefers-reduced-motion compliance.
+   ============================================================================ */
 
 :root {
-  --paper: #f6f8fc;
-  --paper-2: #eef2f9;
-  --surface: #ffffff;
-  --surface-hover: #f8faff;
-  --glass: rgba(255, 255, 255, 0.82);
-  --glass-strong: rgba(255, 255, 255, 0.92);
-  --ink: #0f172a;
-  --text: #334155;
-  --muted: #64748b;
-  --rule: rgba(15, 23, 42, 0.08);
-  --rule-strong: rgba(15, 23, 42, 0.15);
+  --paper: #f6f4ee;
+  --paper-2: #ece8de;
+  --surface: #fbfaf6;
+  --surface-hover: #f2efe6;
+  --glass: #f6f4ee;
+  --glass-strong: #fbfaf6;
+  --ink: #161816;
+  --text: #2e332f;
+  --muted: #5d635d;
+  --rule: rgba(22, 24, 22, 0.12);
+  --rule-strong: rgba(22, 24, 22, 0.24);
 
-  --bio: #10b981;
-  --flow: #06b6d4;
-  --globe: #3b82f6;
-  --study: #f59e0b;
-  --work: #8b5cf6;
+  /* Сдержанные академические акценты факультетов (без неона) */
+  --bio: #1b5e43;
+  --flow: #0f5c6e;
+  --globe: #1e3f7a;
+  --study: #9a5b13;
 
-  /* Динамические токены текущего факультета / раздела (по умолчанию — мультифакультетный баланс) */
   --fac-1: var(--bio);
   --fac-2: var(--globe);
   --fac-3: var(--flow);
-  --focus: #2563eb;
-  --live: #10b981;
+  --focus: #1b5e43;
+  --live: #1b5e43;
 
   --ff-display: "Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --ff-body: "Onest", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --ff-body: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --step--1: 0.875rem;
   --step-0: 1rem;
-  --step-1: 1.2rem;
+  --step-1: 1.18rem;
   --step-2: 1.55rem;
   --step-3: 2.15rem;
-  --step-4: clamp(2.35rem, 5.5vw, 4.1rem);
-  --step-5: clamp(2.85rem, 7.5vw, 5.8rem);
+  --step-4: clamp(2.25rem, 5vw, 3.85rem);
+  --step-5: clamp(2.7rem, 6.8vw, 5.1rem);
 
-  --radius-s: 10px;
-  --radius-m: 16px;
-  --radius-l: 22px;
-  --radius-xl: 28px;
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 12px;
+  --radius-xl: 14px;
   --radius-pill: 999px;
 
-  --shadow-xs: 0 2px 6px -1px rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
-  --shadow-sm: 0 6px 16px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 14px 32px -8px rgba(15, 23, 42, 0.09), 0 4px 12px -3px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.14), 0 8px 20px -6px rgba(15, 23, 42, 0.06);
-  --shadow-glow: 0 10px 28px -6px color-mix(in srgb, var(--focus) 28%, transparent);
+  /* Честные бумажные тени без размытого неона */
+  --shadow-xs: 0 1px 0 rgba(22, 24, 22, 0.05);
+  --shadow-sm: 0 2px 6px rgba(22, 24, 22, 0.05);
+  --shadow-md: 0 6px 18px rgba(22, 24, 22, 0.07);
+  --shadow-lg: 0 14px 34px rgba(22, 24, 22, 0.11);
+  --shadow-glow: none;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
   box-sizing: border-box;
@@ -61,107 +72,53 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #070b16;
-  --paper-2: #0f1629;
-  --surface: rgba(17, 25, 46, 0.78);
-  --surface-hover: rgba(24, 35, 64, 0.9);
-  --glass: rgba(13, 20, 38, 0.78);
-  --glass-strong: rgba(15, 23, 42, 0.92);
-  --ink: #f8fafc;
-  --text: #cbd5e1;
-  --muted: #8b9bb4;
-  --rule: rgba(148, 163, 184, 0.12);
-  --rule-strong: rgba(148, 163, 184, 0.24);
+  --paper: #111314;
+  --paper-2: #181b1d;
+  --surface: #1b1f22;
+  --surface-hover: #22272b;
+  --glass: #111314;
+  --glass-strong: #1b1f22;
+  --ink: #f1efe9;
+  --text: #c9c6be;
+  --muted: #8f8d85;
+  --rule: rgba(241, 239, 233, 0.11);
+  --rule-strong: rgba(241, 239, 233, 0.24);
 
-  --bio: #34d399;
-  --flow: #22d3ee;
-  --globe: #60a5fa;
-  --study: #fbbf24;
-  --work: #a78bfa;
+  --bio: #52b788;
+  --flow: #4ea8ba;
+  --globe: #6b9be8;
+  --study: #e09f3e;
 
   --fac-1: var(--bio);
   --fac-2: var(--globe);
   --fac-3: var(--flow);
-  --focus: #60a5fa;
-  --live: #34d399;
+  --focus: #52b788;
+  --live: #52b788;
 
-  --shadow-xs: 0 2px 8px -1px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 8px 20px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-  --shadow-md: 0 16px 36px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
-  --shadow-lg: 0 28px 60px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
-  --shadow-glow: 0 10px 30px -6px color-mix(in srgb, var(--focus) 35%, transparent);
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.55);
+  --shadow-glow: none;
 
   color-scheme: dark;
 }
 
-/* ───────────── Персональные цветовые гаммы факультетов ───────────── */
-/* 1. Биофак (AvesBio): изумрудно-лесная палитра */
+/* Факультетские акценты: меняется только чернильный акцент, бумага остаётся спокойной и читаемой */
 :root[data-faculty="bio"] {
-  --paper: #f4faf7;
-  --paper-2: #e8f5ee;
   --fac-1: var(--bio);
-  --fac-2: #059669;
-  --fac-3: #34d399;
-  --focus: #059669;
-  --live: #10b981;
+  --focus: var(--bio);
+  --live: var(--bio);
 }
-:root[data-theme="dark"][data-faculty="bio"] {
-  --paper: #05110d;
-  --paper-2: #0b1f18;
-  --surface: rgba(12, 31, 24, 0.78);
-  --glass: rgba(9, 24, 19, 0.8);
-  --glass-strong: rgba(11, 28, 22, 0.92);
-  --fac-1: #34d399;
-  --fac-2: #10b981;
-  --fac-3: #2dd4bf;
-  --focus: #34d399;
-  --live: #34d399;
-}
-
-/* 2. ФСК (AvesFlow): бирюзово-океаническая палитра */
 :root[data-faculty="fsk"] {
-  --paper: #f3fafc;
-  --paper-2: #e6f4f8;
   --fac-1: var(--flow);
-  --fac-2: #0284c7;
-  --fac-3: #14b8a6;
-  --focus: #0891b2;
-  --live: #06b6d4;
+  --focus: var(--flow);
+  --live: var(--flow);
 }
-:root[data-theme="dark"][data-faculty="fsk"] {
-  --paper: #051017;
-  --paper-2: #0a1d29;
-  --surface: rgba(12, 30, 44, 0.78);
-  --glass: rgba(9, 23, 34, 0.8);
-  --glass-strong: rgba(11, 27, 40, 0.92);
-  --fac-1: #22d3ee;
-  --fac-2: #38bdf8;
-  --fac-3: #2dd4bf;
-  --focus: #22d3ee;
-  --live: #22d3ee;
-}
-
-/* 3. ФМО (AvesGlobe): сапфирово-индиговая дипломатическая палитра */
 :root[data-faculty="fmo"] {
-  --paper: #f5f7fd;
-  --paper-2: #eaeff9;
   --fac-1: var(--globe);
-  --fac-2: #4f46e5;
-  --fac-3: #0ea5e9;
-  --focus: #2563eb;
-  --live: #3b82f6;
-}
-:root[data-theme="dark"][data-faculty="fmo"] {
-  --paper: #060a18;
-  --paper-2: #0d1530;
-  --surface: rgba(15, 24, 52, 0.78);
-  --glass: rgba(11, 18, 40, 0.8);
-  --glass-strong: rgba(13, 21, 46, 0.92);
-  --fac-1: #60a5fa;
-  --fac-2: #818cf8;
-  --fac-3: #38bdf8;
-  --focus: #60a5fa;
-  --live: #60a5fa;
+  --focus: var(--globe);
+  --live: var(--globe);
 }
 
 html {
@@ -175,56 +132,31 @@ html {
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image:
-    radial-gradient(circle at 12% 4%, color-mix(in srgb, var(--fac-1) 13%, transparent), transparent 45%),
-    radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--fac-2) 11%, transparent), transparent 48%),
-    radial-gradient(circle at 50% 92%, color-mix(in srgb, var(--fac-3) 9%, transparent), transparent 52%);
-  background-attachment: fixed;
+  background-image: none !important;
   color: var(--text);
   font-family: var(--ff-body);
   font-size: var(--step-0);
-  line-height: 1.6;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.45s var(--ease-out), background-image 0.45s var(--ease-out), color 0.45s var(--ease-out);
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-::selection {
-  background: color-mix(in srgb, var(--focus) 22%, transparent);
-  color: var(--ink);
+/* Убираем декоративные «космические звёзды и сияние» (Hallmark anti-slop) */
+.night-sky, .night-sky::before, .night-sky::after {
+  display: none !important;
+  content: none !important;
 }
 
-img, svg { max-width: 100%; display: block; }
-
-a {
-  color: inherit;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
-}
-a:hover {
-  color: var(--ink);
-  text-decoration-color: currentColor;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  -webkit-tap-highlight-color: transparent;
-}
-
+/* Floor: чёткий фокус с клавиатуры */
 :focus-visible {
-  outline: 2.5px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
-[hidden] { display: none !important; }
-
-.visually-hidden {
-  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
+/* Tabular numerals для всех часов, звонков и аудиторий */
+time, .bsu-bells, .lesson__time, .cgrid__slot, #minsk-clock {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Птица — PNG-маска, цвет берётся из currentColor, поэтому сама меняется с темой */
@@ -357,37 +289,6 @@ button {
   transform: translate(2px, -1px) rotate(-6deg);
 }
 
-/* Ночное небо: звёзды + северное сияние в оттенках выбранного факультета */
-.night-sky {
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  opacity: 0; transition: opacity 0.8s var(--ease-out);
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 78% 9%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 64% 32%, #bae6fd 50%, transparent 51%),
-    radial-gradient(1px 1px at 33% 41%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 89% 54%, #a7f3d0 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 7% 72%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 52% 83%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 23% 93%, #ddd6fe 50%, transparent 51%),
-    radial-gradient(1px 1px at 95% 88%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 44% 6%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 19% 58%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 73% 71%, #bae6fd 50%, transparent 51%),
-    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--fac-1) 16%, transparent), transparent 48%),
-    radial-gradient(circle at 82% 22%, color-mix(in srgb, var(--fac-2) 15%, transparent), transparent 52%),
-    radial-gradient(circle at 50% 82%, color-mix(in srgb, var(--fac-3) 12%, transparent), transparent 52%);
-}
-:root[data-theme="dark"] .night-sky {
-  opacity: 0.9;
-  animation: sky-breathe 8s ease-in-out infinite alternate;
-}
-
-@keyframes sky-breathe {
-  0% { opacity: 0.72; transform: scale(1); }
-  100% { opacity: 0.98; transform: scale(1.015); }
-}
-
 /* Плавная смена темы кругом от птицы (View Transitions) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: night-reveal 0.75s cubic-bezier(0.6, 0, 0.3, 1); }
@@ -412,4 +313,55 @@ button {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   ::view-transition-new(root) { animation: none; }
   .reveal-item { opacity: 1; transform: none; }
+}
+
+
+/* ───────────── Hallmark: честные кнопки и типографика ───────────── */
+.btn {
+  border-radius: var(--radius-s) !important;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  box-shadow: none !important;
+  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+}
+.btn--solid {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--ink) !important;
+}
+.btn--solid:hover {
+  background: var(--focus) !important;
+  border-color: var(--focus) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+.btn--line {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule-strong) !important;
+}
+.btn--line:hover {
+  background: var(--paper-2) !important;
+  border-color: var(--ink) !important;
+  transform: none;
+}
+
+.status {
+  border-radius: 4px !important;
+  background: transparent !important;
+  border: 1px solid var(--rule-strong) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  padding: 0.2rem 0.55rem !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

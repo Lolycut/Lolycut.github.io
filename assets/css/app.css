@@ -1062,3 +1062,156 @@ select.field {
   max-width: 34ch;
   margin: 0 auto;
 }
+
+/* ============================================================================
+   HALLMARK REDESIGN — Tactile Telegram Mini App Layer (/app/)
+   ============================================================================ */
+
+body.app {
+  background: var(--paper) !important;
+  background-image: none !important;
+}
+
+/* Шапка приложения: чёткая полоса без размытого стекла */
+.app-head {
+  background: var(--paper) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--rule) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+.head-title {
+  font-family: var(--ff-display) !important;
+  font-size: 1.45rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ink) !important;
+}
+
+/* Полоса дней недели */
+.day-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-s) !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+}
+.day-btn.is-on, .day-btn[aria-pressed="true"] {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--paper) !important;
+  box-shadow: none !important;
+}
+
+/* Карточки пар — чёткая типографика, левая полоса акцента, табличное время */
+.lesson {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--rule) !important;
+  border-left: 3px solid var(--rule-strong) !important;
+  border-radius: var(--radius-m) !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s var(--ease-out);
+}
+.lesson.is-now, .lesson--now {
+  border-color: var(--focus) !important;
+  border-left: 3px solid var(--focus) !important;
+  background: color-mix(in srgb, var(--focus) 5%, var(--surface)) !important;
+  box-shadow: none !important;
+}
+.lesson__subject {
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+.lesson__time {
+  color: var(--muted) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 500 !important;
+}
+.lesson__meta, .lesson__groups {
+  color: var(--muted) !important;
+}
+.lesson__note {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-s) !important;
+}
+
+/* Панели, поиск, сравнение, онбординг */
+.panel, .hello, .notice, .free-slot, .room, .choice, .cgrid {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-m) !important;
+  box-shadow: none !important;
+}
+.field, .search input {
+  background: var(--surface) !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-radius: var(--radius-s) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+.field:focus, .search input:focus {
+  border-color: var(--focus) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 18%, transparent) !important;
+}
+.chip {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 6px !important;
+  color: var(--ink) !important;
+}
+.chip.is-on, .chip[aria-pressed="true"] {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+/* Нижняя панель навигации — честный плотный док с 1px линией сверху (без размытия и висения) */
+.tabbar {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 1px solid var(--rule-strong) !important;
+  box-shadow: none !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 0 0 env(safe-area-inset-bottom, 0px) !important;
+}
+.tabbar__in {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  max-width: 640px !important;
+  margin: 0 auto !important;
+}
+.tab {
+  color: var(--muted) !important;
+  border-radius: var(--radius-s) !important;
+}
+.tab.is-on, .tab[aria-current="page"] {
+  color: var(--focus) !important;
+  background: transparent !important;
+  font-weight: 600 !important;
+}
+
+/* Шторка снизу (Bottom Sheet) */
+.sheet {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  border-top: 1px solid var(--rule-strong) !important;
+  border-radius: 14px 14px 0 0 !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.toast {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border-radius: var(--radius-s) !important;
+  box-shadow: var(--shadow-md) !important;
+}

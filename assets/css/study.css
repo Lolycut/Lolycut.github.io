@@ -411,3 +411,12 @@
   bottom: auto;
   top: calc(16px + env(safe-area-inset-top, 0px));
 }
+
+/* Hallmark tactile polish for AvesStudy cards */
+.study-card, .deck-card, .note-item {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-radius: var(--radius-m) !important;
+  box-shadow: var(--shadow-sm) !important;
+}

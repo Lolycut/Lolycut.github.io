@@ -1466,3 +1466,248 @@
 @media (max-width: 860px) {
   .about-cards { grid-template-columns: 1fr; }
 }
+
+/* ============================================================================
+   HALLMARK REDESIGN — Editorial Website Layer (microcosmos-bio.me)
+   ============================================================================ */
+
+/* 1. Шапка — спокойная журнальная линейка без «парящей стеклянной пилюли» */
+.site-head {
+  position: sticky !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--paper) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--rule) !important;
+  box-shadow: none !important;
+  z-index: 40;
+}
+.site-head__in {
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  padding: 0.85rem 1.5rem !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.brand {
+  font-family: var(--ff-display) !important;
+  font-size: 1.55rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+}
+.nav a {
+  font-size: 0.92rem !important;
+  font-weight: 400 !important;
+  color: var(--muted) !important;
+  border-radius: 4px !important;
+  padding: 0.35rem 0.6rem !important;
+}
+.nav a:hover, .nav a[aria-current="page"] {
+  color: var(--ink) !important;
+  background: var(--paper-2) !important;
+}
+
+/* 2. Hero — асимметричный журнальный разворот, полностью помещается в 1280×800 */
+.hero {
+  padding: clamp(2.8rem, 6vw, 4.8rem) 1.5rem clamp(2.5rem, 5vw, 4rem) !important;
+  max-width: 1120px !important;
+  border-bottom: 1px solid var(--rule);
+}
+.hero__title, .hero h1 {
+  font-family: var(--ff-display) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.028em !important;
+  line-height: 1.04 !important;
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.hero__lead, .hero p {
+  color: var(--text) !important;
+  max-width: 54ch;
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+/* Убираем конкурирующие градиентные бейджи и пилюли над заголовком */
+.bsu-badge, .eyebrow {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  color: var(--focus) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* 3. Секции — чёткий редакционный ритм с 1px линиями */
+.section {
+  padding: clamp(3rem, 6vw, 4.75rem) 0 !important;
+  border-bottom: 1px solid var(--rule);
+}
+.section .wrap {
+  max-width: 1120px !important;
+  padding-inline: 1.5rem !important;
+}
+.section__title {
+  font-family: var(--ff-display) !important;
+  font-weight: 500 !important;
+  font-size: clamp(2rem, 3.8vw, 2.85rem) !important;
+  letter-spacing: -0.022em !important;
+  color: var(--ink) !important;
+  margin-bottom: 0.6rem !important;
+}
+.section__lead {
+  color: var(--muted) !important;
+  max-width: 60ch !important;
+  font-size: 1rem !important;
+}
+
+/* 4. Стая (#flock) — каталожные строки справочника вместо Bento-стекла */
+.species {
+  display: grid !important;
+  grid-template-columns: minmax(240px, 320px) 1fr !important;
+  gap: 1.5rem 2.5rem !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-top: 1px solid var(--rule-strong) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 2rem 0 !important;
+  margin: 0 !important;
+  transition: background-color 0.16s var(--ease-out);
+}
+.species:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, var(--paper-2) 55%, transparent) !important;
+}
+.species::before, .species::after {
+  display: none !important;
+}
+.species__name {
+  font-family: var(--ff-display) !important;
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+  margin: 0 0 0.35rem !important;
+}
+.species__habitat {
+  color: var(--muted) !important;
+  font-size: 0.9rem !important;
+  margin: 0 0 0.75rem !important;
+}
+.species__body ul {
+  padding-left: 1.15rem !important;
+  margin: 0.75rem 0 1.25rem !important;
+}
+.species__body li {
+  margin-bottom: 0.38rem !important;
+  color: var(--text) !important;
+}
+.species__copy {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+  font-size: 0.86rem !important;
+  background: var(--paper-2) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-s) !important;
+  padding: 0.42rem 0.7rem !important;
+  color: var(--ink) !important;
+}
+.species__copy:hover {
+  border-color: var(--ink) !important;
+}
+
+/* 5. Живой радар звонков (#bsu-live) — строгая табличная ведомость */
+.bsu-radar {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-radius: var(--radius-m) !important;
+  box-shadow: var(--shadow-xs) !important;
+  padding: 1.75rem !important;
+}
+.bsu-radar__status {
+  font-family: var(--ff-display) !important;
+  font-size: 1.85rem !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+.bsu-radar__bar {
+  height: 5px !important;
+  border-radius: 2px !important;
+  background: var(--paper-2) !important;
+  overflow: hidden;
+}
+.bsu-radar__bar i {
+  background: var(--focus) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+.bsu-bells > * {
+  background: var(--paper) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-s) !important;
+  box-shadow: none !important;
+}
+.seg {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-s) !important;
+  padding: 3px !important;
+}
+.seg button {
+  border-radius: 4px !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+}
+.seg button[aria-pressed="true"], .seg button.is-on {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-xs) !important;
+}
+
+/* 6. Карточки шагов, правил, планов, демо-чата, FAQ и таблицы звонков */
+.step, .rule, .plan, .sim, .bells-card, .faq details, .author-card {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-m) !important;
+  box-shadow: none !important;
+}
+.faq details {
+  border-radius: var(--radius-s) !important;
+}
+.faq details[open] {
+  border-color: var(--rule-strong) !important;
+}
+.site-foot {
+  background: var(--paper-2) !important;
+  border-top: 1px solid var(--rule-strong) !important;
+  padding: 2.5rem 0 !important;
+}
+
+@media (max-width: 780px) {
+  .species {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+    padding: 1.5rem 0 !important;
+  }
+  .site-head__in {
+    padding: 0.7rem 1rem !important;
+  }
+  .hero, .section .wrap {
+    padding-inline: 1rem !important;
+  }
+  .bsu-radar {
+    padding: 1.2rem !important;
+  }
+}
